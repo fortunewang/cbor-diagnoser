@@ -1,0 +1,13 @@
+[package]
+name = "cbor-diagnoser-core"
+description = "Loss-aware CBOR sequence <-> CDN document core for CBOR Diagnoser"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+cbor2 = { version = "1.3.2", features = ["cdn-parse"] }
+# gzip: pure Rust backend (miniz_oxide). zstd: C binding compiled by `cc`;
+# VS Build Tools provide cl.exe on Windows.
+flate2 = "1"
+zstd = "0.13"

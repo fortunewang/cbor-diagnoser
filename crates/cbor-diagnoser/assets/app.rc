@@ -1,0 +1,38 @@
+// Windows resources for cbor-diagnoser.exe.
+//
+// The icon lives under resource id 1: GPUI's Windows backend loads exactly
+// that id (LoadImageW(module, MAKEINTRESOURCE(1), IMAGE_ICON, ...)) for the
+// window class, taskbar button and Alt-Tab entry, and Explorer reads the same
+// group for the executable's file icon.
+//
+// Keep the version strings in sync with [workspace.package] in Cargo.toml.
+
+1 ICON "icon.ico"
+
+1 VERSIONINFO
+FILEVERSION 0,1,0,0
+PRODUCTVERSION 0,1,0,0
+FILEFLAGSMASK 0x3fL
+FILEFLAGS 0x0L
+FILEOS 0x40004L
+FILETYPE 0x1L
+FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "CompanyName", "CBOR Diagnoser"
+            VALUE "FileDescription", "CBOR Diagnoser"
+            VALUE "FileVersion", "0.1.0"
+            VALUE "InternalName", "cbor-diagnoser"
+            VALUE "OriginalFilename", "cbor-diagnoser.exe"
+            VALUE "ProductName", "CBOR Diagnoser"
+            VALUE "ProductVersion", "0.1.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

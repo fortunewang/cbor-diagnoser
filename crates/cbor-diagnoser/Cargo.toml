@@ -1,0 +1,30 @@
+[package]
+name = "cbor-diagnoser"
+description = "CBOR Diagnoser: a GPUI Kit desktop editor for CBOR sequences"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "cbor-diagnoser"
+path = "src/main.rs"
+
+[dependencies]
+cbor-diagnoser-core = { path = "../cbor-diagnoser-core" }
+gpui-kit = { version = "1.2.0", default-features = false, features = ["gpui-pre", "component", "assets"] }
+rfd = "0.18"
+
+[build-dependencies]
+# Compiles assets/app.rc so the .exe carries the app icon and version info.
+# Already in the dependency graph via gpui's windows-manifest feature.
+embed-resource = "3"
+
+[dev-dependencies]
+# `test-support` adds GPUI's headless test window so drag-and-drop and its view
+# state can be exercised without a real desktop drag session.
+gpui-kit = { version = "1.2.0", default-features = false, features = [
+    "gpui-pre",
+    "component",
+    "assets",
+    "test-support",
+] }
